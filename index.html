@@ -456,7 +456,7 @@ async function lib(){let all=await dbAll();
  const q=Q('#q').value.toLowerCase(),c=Q('#cat').value,cs=['Semua',...new Set(all.map(a=>a.cat))];if(Q('#cat').options.length!=cs.length){Q('#cat').innerHTML='';cs.forEach(x=>Q('#cat').append(E('option',{textContent:x})))}
  const g=Q('#grid');g.innerHTML='';all.filter(r=>r.name.toLowerCase().includes(q)&&(!c||c=='Semua'||r.cat==c)&&(!favOnly||r.fav)).forEach(r=>{const b=(t,f)=>E('button',{textContent:t,onclick:async()=>{await f();lib()}});
   g.append(E('div',{className:'card'},E('img',{src:r.thumb,onclick:()=>open(r)}),E('p',{textContent:r.name}),E('div',{},b('Buka',()=>open(r)),b(r.fav?'★':'☆',()=>{r.fav^=1;return dbPut(r)}),
-   ...(mode=='creator'?[b('Duplikat',()=>{const n=JSON.parse(JSON.stringify(r));n.id=uid();n.t.id=n.id;n.name=n.t.name=r.name+' copy';return dbPut(n)}),b('Rename',()=>{const n=prompt('Nama template',r.name);if(n){r.name=r.t.name=n;return dbPut(r)}}),b('Export',()=>dl(new Blob([JSON.stringify({v:1,rec:r})]),r.name+'.stripictures.json')),b('Hapus',()=>confirm('Hapus template?')&&removeTpl(r))]:[]))))})}
+   ...(mode=='creator'?[b('Duplikat',()=>{const n=JSON.parse(JSON.stringify(r));n.id=uid();n.t.id=n.id;n.name=n.t.name=r.name+' copy';return dbPut(n)}),b('Rename',()=>{const n=prompt('Nama template',r.name);if(n){r.name=r.t.name=n;return dbPut(r)}}),b('Export',()=>dl(new Blob([JSON.stringify({v:1,rec:r})]),r.name+'.eyesongrads.json')),b('Hapus',()=>confirm('Hapus template?')&&removeTpl(r))]:[]))))})}
 Q('#q').oninput=lib;Q('#cat').onchange=lib;Q('#favf').onclick=()=>{favOnly=!favOnly;Q('#favf').classList.toggle('on',favOnly);lib()};
 Q('#imp').onclick=()=>Q('#impf').click();Q('#impf').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());await dbPut(j.rec);toast('Project diimpor');lib()}catch(x){toast('File tidak valid')}e.target.value=''};
 const dl=(b,n)=>{const a=E('a',{href:URL.createObjectURL(b),download:n});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
@@ -1039,12 +1039,12 @@ Q('#edsv').onclick=async()=>{if(!ED.f)return;const b=Q('#edsv'),s=ED.s,fmt=Q('#e
  try{await Promise.all(s.layers.filter(L=>L.t=='txt').map(L=>document.fonts.load((L.it?'italic ':'')+L.wt+' 40px "'+L.font+'"')));const c=edRender(s,ED.im,3000),nm=((CN||'foto').replace(/[^\w\- ]/g,'')||'foto')+'_edit';dl(await cvBlob(c,fmt),nm+'.'+fmt.toLowerCase());toast('Hasil edit disimpan')}catch(x){toast('Gagal menyimpan: '+x.message)}finally{b.disabled=false;b.textContent='\u2B07 Simpan'}};
 </script><script>
 /**
- * Penerima foto dari Stripictures Photo Selector (tombol "Edit Kolase Feed").
+ * Penerima foto dari Eyes on Grads Photo Selector (tombol "Edit Kolase Feed").
  * Tempel di app https://layoutfeedbystrip.vercel.app/ (belum diuji di app tersebut).
  * Mengisi input upload foto yang sudah ada dengan foto terpilih (tanpa batas).
  */
 (function () {
-  var ORIGIN = 'https://stripictures-admin.example';   // GANTI: alamat hosting Stripictures Management System Anda
+  var ORIGIN = 'https://eyesongrads-admin.example';   // GANTI: alamat hosting Eyes on Grads Management System Anda
   var done = false;
 
   function findFileInput() { return document.getElementById('phf'); }   // input "Unggah foto" di halaman Mulai
@@ -1256,7 +1256,7 @@ const _p18=panel;panel=function(){_p18();if(!T||mode!='creator')return;const it=
 /* ---------- 2. Simpan project di browser (IndexedDB, per perangkat/pengguna) ---------- */
 const pdb=new Promise(r=>{try{const q=indexedDB.open('stripictures_projects',1);q.onupgradeneeded=()=>{const d=q.result;d.createObjectStore('p',{keyPath:'id'});d.createObjectStore('a',{keyPath:'k'})};q.onsuccess=()=>r(q.result);q.onerror=()=>r(null);q.onblocked=()=>r(null)}catch(e){r(null)}});
 const ptx=(m,fn)=>pdb.then(d=>d?new Promise(r=>{try{const t=d.transaction(['p','a'],m),g=fn(t.objectStore('p'),t.objectStore('a'));t.oncomplete=()=>r(typeof g=='function'?g():true);t.onerror=t.onabort=()=>r(null)}catch(e){r(null)}}):null);
-const rng=id=>IDBKeyRange.bound(id+'|',id+'|￿'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rng=id=>IDBKeyRange.bound(id+'|',id+'| '),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let PID=null,GEN=0,lastSig='',prevSig='',busy=0,SAVEDA=new Set();
 const psv=E('button',{id:'psv',title:'Simpan project (Ctrl+S)',innerHTML:'<svg viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>'});Qs('#pn').after(psv);
 function flag(s){psv.classList.remove('dirty','ok','err');if(s=='dirty')psv.classList.add('dirty');if(s=='err')psv.classList.add('err');if(s=='ok'){psv.classList.add('ok');setTimeout(()=>psv.classList.remove('ok'),1400)}}
@@ -1326,7 +1326,7 @@ async function projRender(){const g=Qs('#pjg'),L=(await ptx('readonly',p=>{const
    E('div',{},b('Buka',()=>openP(r.id)),b('Export',()=>exportP(r.id)),b('Hapus',async()=>{if(!confirm('Hapus project ini dari browser?'))return;await ptx('readwrite',(p,a)=>{p.delete(r.id);a.delete(rng(r.id))});
     try{if(localStorage.getItem('sp_last')==r.id)localStorage.removeItem('sp_last')}catch(e){}if(r.id==PID){newP();view('proj')}projRender();updCount()}))))})}
 async function exportP(id){const r=await ptx('readonly',(p,a)=>{const q=p.get(id),b=a.getAll(rng(id));return()=>({p:q.result,a:b.result})});if(!r||!r.p)return toast('Gagal mengekspor project');const A={};for(const x of r.a)A[x.k.slice(id.length+1)]=typeof x.v=='string'?x.v:await b2d(x.v);
- dl(new Blob([JSON.stringify({v:1,type:'stripictures-project',rec:r.p,assets:A})],{type:'application/json'}),(r.p.name||'project').replace(/[^\w\- ]/g,'')+'.stripictures-project.json')}
+ dl(new Blob([JSON.stringify({v:1,type:'stripictures-project',rec:r.p,assets:A})],{type:'application/json'}),(r.p.name||'project').replace(/[^\w\- ]/g,'')+'.eyesongrads-project.json')}
 Qs('#pjn').onclick=async()=>{await flush();newP();toast('Project baru dimulai')};Qs('#pji').onclick=()=>Qs('#pjf').click();
 Qs('#pjf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j.type!='stripictures-project'||!j.rec||!j.rec.st)throw 0;const id=uid(),rec={...j.rec,id,updated:Date.now()},A=j.assets||{};
  const ok=await ptx('readwrite',(p,a)=>{p.put(rec);Object.keys(A).forEach(k=>a.put({k:id+'|'+k,v:typeof A[k]=='string'&&A[k].startsWith('data:')?d2b(A[k]):A[k]}))});if(!ok)throw 1;toast('Project diimpor');projRender();updCount()}catch(x){toast('File project tidak valid')}};
@@ -1502,7 +1502,8 @@ mq.addEventListener('change',sync);sync();
 body.feed #cwm.on{display:flex}
 #cwm label{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600}
 #cwm select{width:auto}#cwm #wms{width:auto;flex:1 1 100%}
-@media(max-width:700px){body.cl #wmc,body.cl #wms,body.cl #wmr,body.cl #wma,body.cl #wmx,body.cl label:has(#wmk){display:none!important}}
+/* revisi 32: watermark tetap tersedia di HP mode Client (tab Tambah) */
+#wmx #wma{grid-column:1/-1;width:100%;min-height:36px}
 </style>
 <script>
 /* ===== revisi 25: watermark logo PNG (putih/hitam) + kontrol di panel kanan (mode Client, desktop) ===== */
@@ -1621,6 +1622,78 @@ d.querySelector('#nmold').onclick=()=>{d.close();view('proj')};
 d.addEventListener('cancel',e=>e.preventDefault());
 const nb=Q('#pjn'),old=nb.onclick;nb.onclick=async()=>{await old();ask()};
 ask();
+})();
+</script>
+<style>
+/* revisi 33: tombol tab Tambah sama besar, di tengah, dan responsif saat disentuh */
+#dock [data-p="add"] .dkg{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:12px}
+#dock [data-p="add"] .dkg>button,#dock [data-p="add"] .dkg>label{box-sizing:border-box;flex:0 0 104px;width:104px!important;height:76px!important;min-height:76px!important;margin:0!important;padding:8px!important;display:flex;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;position:relative;border:1.5px solid var(--ln)!important;border-radius:20px!important;background:#f5f5f5!important;color:var(--ink)!important;font-size:12px!important;font-weight:600;line-height:1!important;text-align:center;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s,background-color .18s,color .18s,border-color .18s}
+#dock [data-p="add"] .dkg>[hidden]{display:none!important}
+#dock [data-p="add"] .dkg svg{width:22px!important;height:22px!important;margin:0!important;flex:none}
+#dock [data-p="add"] .dkg>:active{transform:scale(.94)}
+#dock [data-p="add"] .dkg>:focus-visible,#dock [data-p="add"] .dkg>label:has(input:focus-visible){outline:2px solid var(--gr);outline-offset:2px}
+#dock [data-p="add"] .dkg>label:has(input:checked){background:var(--gr)!important;border-color:var(--gr)!important;color:#fff!important}
+#dock [data-p="add"] .dkg>label:has(input:checked)::after{content:"\2713";position:absolute;top:6px;right:8px;font-size:12px}
+@media(prefers-reduced-motion:reduce){#dock [data-p="add"] .dkg>*{transition:none}}
+</style>
+<style>
+/* revisi 36: desktop, Galeri Slide (atas) dan Foto Anda (bawah) dalam satu kolom, bisa disembunyikan */
+.shd,.ptg{display:none}
+@media(min-width:701px){
+body.feed #editor #gal{width:240px;overflow:hidden;transition:width .25s}
+#gal .gtl,#gal .phd{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 8px;flex:none}
+#gal .gtl small{display:none}#gal .shd b{font-size:13px}
+#gal .phd{border-top:1px solid var(--ln);padding-top:10px;margin-top:8px}
+#gal .ptg{display:inline-block;flex:none;height:28px;min-height:28px!important;padding:0 10px;font-size:11px;border-radius:999px}
+body.feed #gal #gg{flex:1 1 0;min-height:0}
+body.feed #editor #gal #tray{flex:1 1 0;min-height:0;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:6px;overflow:auto!important;margin:0!important;padding:4px!important;border:0!important;background:none!important;-webkit-mask-image:none}
+#editor #gal #tray>b{display:none}
+#editor #gal #tray>button{grid-column:1/-1;width:100%!important;height:34px!important;min-height:34px!important;margin:0!important;padding:0 10px!important}
+#editor #gal #tray>.trh,#editor #gal #tray>small{grid-column:1/-1}
+#editor #gal #tray .ph{width:100%!important;height:auto!important;aspect-ratio:1}
+#editor #gal #tray .ph img{width:100%!important;height:100%!important;object-fit:cover;border-radius:10px}
+body.feed #editor #gal.xg #gg,body.feed #editor #gal.xp #tray{display:none!important}
+#gal.xg .phd{margin-top:0}
+#gal.xp .phd{margin-top:auto}
+body.feed #editor #gal.xg.xp{width:64px;padding:12px 6px}
+#gal.xg.xp .gtl,#gal.xg.xp .phd{flex-direction:column;border:0;padding:0 0 14px;margin:0;text-align:center}
+#gal.xg.xp .shd b{font-size:11px;line-height:1.25}
+#gal.xg.xp .ptg{width:100%;padding:0;font-size:10px}
+}
+</style>
+<script>
+(()=>{
+const gal=Q('#gal'),tr=Q('#tray'),mq=matchMedia('(min-width:701px)'),g1=gal.querySelector('.gtl');
+g1.classList.add('shd');
+const g2=E('div',{className:'shd phd'},E('b',{textContent:'Foto Anda'}));gal.append(g2);
+const tog=(head,cls,name)=>{const b=E('button',{type:'button',className:'ptg'});head.append(b);
+ const set=off=>{gal.classList.toggle(cls,off);b.textContent=off?'Buka':'Tutup';b.title=(off?'Tampilkan ':'Sembunyikan ')+name;b.setAttribute('aria-expanded',!off)};
+ let v=false;try{v=localStorage.getItem('eg_'+cls)=='1'}catch(e){}set(v);
+ b.onclick=()=>{const off=!gal.classList.contains(cls);set(off);try{localStorage.setItem('eg_'+cls,off?'1':'0')}catch(e){}setTimeout(()=>{fit();draw()},280)}};
+tog(g1,'xg','Galeri Slide');tog(g2,'xp','Foto Anda');
+const sync=()=>{if(mq.matches&&document.body.classList.contains('feed')){if(tr.parentNode!==gal)gal.append(tr)}
+ else if(tr.parentNode===gal){Q('#editor').insertBefore(tr,Q('#wrk').nextSibling)}};
+const _sm36=setMode;setMode=m=>{_sm36(m);sync()};
+new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+mq.addEventListener('change',()=>setTimeout(()=>{sync();setTimeout(()=>{fit();draw()},300)},0));sync();
+})();
+</script>
+<script>
+/* revisi 37: ganti tulisan Stripictures di template / project lama menjadi Eyes on Grads */
+(()=>{
+const RX=new RegExp('stripictures'.split('').join('\\s*'),'gi');
+const swap=m=>{const up=m===m.toUpperCase();if(/\s/.test(m))return up?'E Y E S   O N   G R A D S':'E y e s   o n   G r a d s';return up?'EYES ON GRADS':'Eyes on Grads'};
+const fix=t=>{let n=0;((t&&t.items)||[]).forEach(i=>{if(i.type=='text'&&i.text){const v=i.text.replace(RX,swap);if(v!==i.text){i.text=v;n++}}});return n};
+/* berlaku di kanvas, thumbnail, dan export */
+const _r37=render;render=function(ctx,sc,ui){fix(T);_r37(ctx,sc,ui)};
+/* perbarui template yang sudah tersimpan beserta gambar pratinjaunya */
+setTimeout(async()=>{try{let ch=0;for(const r of await dbAll()){if(!fix(r.t))continue;ch++;
+  try{const im=new Image();im.src=r.thumb;await im.decode();const keep=assets;assets={...assets,...r.assets};
+   (r.t.items||[]).forEach(f=>gi(f.img));gi(r.t.bg&&r.t.bg.img);await Promise.all(Object.values(imgs).map(i=>i.decode().catch(()=>0)));await document.fonts.ready;
+   const o=T,c=E('canvas',{width:im.naturalWidth,height:im.naturalHeight});T=r.t;try{render(c.getContext('2d'),im.naturalWidth/W,false)}finally{T=o;assets=keep}
+   r.thumb=c.toDataURL('image/jpeg',.8)}catch(e){}
+  await dbPut(r)}
+ if(ch)lib()}catch(e){}},1500);
 })();
 </script>
 </body></html>
