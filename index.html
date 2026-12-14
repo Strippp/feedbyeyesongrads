@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#d92d2d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Layout Feed">
 <title>Layout Feed by Eyes.on.Grads</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=Montserrat:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Lora:ital,wght@0,400..700;1,400..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=DM+Serif+Display:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=Montserrat:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Lora:ital,wght@0,400..700;1,400..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=DM+Serif+Display:ital@0;1&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Nunito:ital,wght@0,300..800;1,300..800&family=Shadows+Into+Light&family=League+Spartan:wght@300..800&family=Patrick+Hand&family=Patrick+Hand+SC&family=Indie+Flower&family=Playfair:ital,wght@0,300..900;1,300..900&family=Amatic+SC:wght@400;700&family=Reenie+Beanie&family=Gaegu:wght@300;400;700&family=Yuji+Boku&family=League+Script&family=Meow+Script&family=Caveat:wght@400..700&display=swap">
 <style>
 :root{--bg:#f4f2ee;--pn:#fbfaf8;--ink:#141414;--mut:#8a8680;--ln:#e3e0da;--ac:#141414;--ac2:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root{--bg:#161615;--pn:#1e1e1c;--ink:#f1efea;--mut:#8f8b84;--ln:#2f2e2b;--ac:#f1efea;--ac2:#141414}}
@@ -305,8 +305,8 @@ dialog[open]:not(#pin):not(#edd){margin:auto 0 0;width:100vw!important;max-width
 <div id="ld"><div class="spn"></div><span>Upload foto.</span></div><div id="toast"></div>
 <script>
 var ALPHA=new Set();let H=2700,W=2160;const Q=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9),cv=Q('#cv');
-const FONTS={Onest:{w:[300,400,500,600,700,800],i:0},Montserrat:{w:[300,400,500,600,700,800],i:1},'Plus Jakarta Sans':{w:[300,400,500,600,700,800],i:1},'Cormorant Garamond':{w:[300,400,500,600,700],i:1},'Playfair Display':{w:[400,500,600,700,800],i:1},Lora:{w:[400,500,600,700],i:1},'Space Mono':{w:[400,700],i:1},'DM Serif Display':{w:[400],i:1}};
-const WN={300:'Light',400:'Regular',500:'Medium',600:'SemiBold',700:'Bold',800:'ExtraBold'},SHORT='Journey with Eyes.on.Grads';
+const FONTS={Onest:{w:[300,400,500,600,700,800],i:0},Montserrat:{w:[300,400,500,600,700,800],i:1},'Plus Jakarta Sans':{w:[300,400,500,600,700,800],i:1},'Cormorant Garamond':{w:[300,400,500,600,700],i:1},'Playfair Display':{w:[400,500,600,700,800],i:1},Lora:{w:[400,500,600,700],i:1},'Space Mono':{w:[400,700],i:1},'DM Serif Display':{w:[400],i:1},Lato:{w:[300,400,700,900],i:1},Nunito:{w:[300,400,500,600,700,800],i:1},'Shadows Into Light':{w:[400],i:0},'League Spartan':{w:[300,400,500,600,700,800],i:0},'Patrick Hand':{w:[400],i:0},'Patrick Hand SC':{w:[400],i:0},'Indie Flower':{w:[400],i:0},Playfair:{w:[300,400,500,600,700,800],i:1},'Amatic SC':{w:[400,700],i:0},'Reenie Beanie':{w:[400],i:0},Gaegu:{w:[300,400,700],i:0},'Yuji Boku':{w:[400],i:0},'League Script':{w:[400],i:0},'Meow Script':{w:[400],i:0},Caveat:{w:[400,500,600,700],i:0}};
+const WN={300:'Light',400:'Regular',500:'Medium',600:'SemiBold',700:'Bold',800:'ExtraBold',900:'Black'},SHORT='Journey with Eyes.on.Grads';
 const ROM=['Every Moment Becomes a Beautiful Memory.','A Little Moment, A Lifetime of Memories.','Where Beautiful Stories Begin.','Forever Begins With This Moment.','Love Lives in Every Little Memory.'];
 let FEED={on:0,slides:[],i:0},PA={},SEQ=[],unlocked=0,TG=null,CN='',WM=0,WMC='#ffffff',WMP={x:.5,y:.965},WMB=null,FMT='45',T,sel=null,mode='client',tool=null,assets={},imgs={},hist=[],hi=-1,showRef=false,zoom=1,drag=null,favOnly=false;
 const E=(t,a={},...k)=>{const e=document.createElement(t);Object.assign(e,a);e.append(...k);return e};
@@ -445,8 +445,8 @@ function analyze(img,name){const gw=240,gh=Math.round(img.height*gw/img.width),c
 /* ---------- storage ---------- */
 const mem={},dbp=new Promise(r=>{try{const q=indexedDB.open('stripictures',1);q.onupgradeneeded=()=>q.result.createObjectStore('t',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
 const dbx=async(m,f)=>{const d=await dbp;if(!d)return null;return new Promise(r=>{try{const q=f(d.transaction('t',m).objectStore('t'));q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})};
-const jget=k=>{try{return new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch(e){return new Set()}},jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify([...v]))}catch(e){}},hidden=jget('sp_hidden'),pendDel=jget('sp_pend');
-const dbAll=async()=>((await dbx('readonly',s=>s.getAll()))||Object.values(mem)).filter(r=>!hidden.has(r.id)),dbPut=async r=>{mem[r.id]=r;await dbx('readwrite',s=>s.put(r))},dbDel=async id=>{delete mem[id];await dbx('readwrite',s=>s.delete(id))};
+const jget=k=>{try{return new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch(e){return new Set()}},jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify([...v]))}catch(e){}},hidden=jget('sp_hidden'),pendDel=jget('sp_pend'),cHid=jget('sp_chid');
+const dbAll=async raw=>((await dbx('readonly',s=>s.getAll()))||Object.values(mem)).filter(r=>!hidden.has(r.id)&&(raw||!(mode=='client'&&cHid.has(r.id)))),dbPut=async r=>{mem[r.id]=r;await dbx('readwrite',s=>s.put(r))},dbDel=async id=>{delete mem[id];await dbx('readwrite',s=>s.delete(id))};
 function rec(){const ids=new Set([T.bg.img,T.ref,...T.items.flatMap(i=>[oid(i),i.img,i.ed&&i.ed.bg&&i.ed.bg.id,...((i.ed&&i.ed.layers)||[]).filter(l=>l.t=='img').map(l=>l.src)])].filter(Boolean)),a={};ids.forEach(i=>a[i]=assets[i]);
  const c=E('canvas',{width:216,height:270});render(c.getContext('2d'),.1,false);return{id:T.id,name:T.name,cat:T.cat,fav:T.fav,t:JSON.parse(JSON.stringify(T)),assets:a,thumb:c.toDataURL('image/jpeg',.7)}}
 const save=async(q)=>{try{T.name=Q('#pn').value||T.name;const r=rec();await dbPut(r);const ok=await dbx('readonly',s=>s.get(r.id));if(!q)toast(ok||!(await dbp)?'Template tersimpan di Library':'Gagal menyimpan');lib()}catch(e){toast('Gagal menyimpan: '+e.message)}};
@@ -455,8 +455,8 @@ function open(r){T=JSON.parse(JSON.stringify(r.t));assets={...r.assets};imgs={};
 async function lib(){let all=await dbAll();
  const q=Q('#q').value.toLowerCase(),c=Q('#cat').value,cs=['Semua',...new Set(all.map(a=>a.cat))];if(Q('#cat').options.length!=cs.length){Q('#cat').innerHTML='';cs.forEach(x=>Q('#cat').append(E('option',{textContent:x})))}
  const g=Q('#grid');g.innerHTML='';all.filter(r=>r.name.toLowerCase().includes(q)&&(!c||c=='Semua'||r.cat==c)&&(!favOnly||r.fav)).forEach(r=>{const b=(t,f)=>E('button',{textContent:t,onclick:async()=>{await f();lib()}});
-  g.append(E('div',{className:'card'},E('img',{src:r.thumb,onclick:()=>open(r)}),E('p',{textContent:r.name}),E('div',{},b('Buka',()=>open(r)),b(r.fav?'★':'☆',()=>{r.fav^=1;return dbPut(r)}),
-   ...(mode=='creator'?[b('Duplikat',()=>{const n=JSON.parse(JSON.stringify(r));n.id=uid();n.t.id=n.id;n.name=n.t.name=r.name+' copy';return dbPut(n)}),b('Rename',()=>{const n=prompt('Nama template',r.name);if(n){r.name=r.t.name=n;return dbPut(r)}}),b('Export',()=>dl(new Blob([JSON.stringify({v:1,rec:r})]),r.name+'.eyesongrads.json')),b('Hapus',()=>confirm('Hapus template?')&&removeTpl(r))]:[]))))})}
+  g.append(E('div',{className:'card'+(cHid.has(r.id)?' chd':'')},E('img',{src:r.thumb,onclick:()=>open(r)}),E('p',{textContent:r.name+(cHid.has(r.id)?' · disembunyikan':'')}),E('div',{},b('Buka',()=>open(r)),b(r.fav?'★':'☆',()=>{r.fav^=1;return dbPut(r)}),
+   ...(mode=='creator'?[b('Duplikat',()=>{const n=JSON.parse(JSON.stringify(r));n.id=uid();n.t.id=n.id;n.name=n.t.name=r.name+' copy';return dbPut(n)}),b('Rename',()=>{const n=prompt('Nama template',r.name);if(n){r.name=r.t.name=n;return dbPut(r)}}),b('Export',()=>dl(new Blob([JSON.stringify({v:1,rec:r})]),r.name+'.stripictures.json')),b(cHid.has(r.id)?'Tampilkan di Client':'Sembunyikan dari Client',()=>toggleClientTpl(r)),b('Hapus',()=>confirm('Hapus template?')&&removeTpl(r))]:[]))))})}
 Q('#q').oninput=lib;Q('#cat').onchange=lib;Q('#favf').onclick=()=>{favOnly=!favOnly;Q('#favf').classList.toggle('on',favOnly);lib()};
 Q('#imp').onclick=()=>Q('#impf').click();Q('#impf').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());await dbPut(j.rec);toast('Project diimpor');lib()}catch(x){toast('File tidak valid')}e.target.value=''};
 const dl=(b,n)=>{const a=E('a',{href:URL.createObjectURL(b),download:n});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
@@ -523,7 +523,7 @@ Q('#exgo').onclick=async()=>{const fmt=Q('#exf').value,all=Q('#exs').value=='all
 const _an=analyze;analyze=(i,n)=>{const t=_an(i,n);t.items=t.items.filter(x=>x.type=='frame');return t};
 function LAYOUTS(){const D=[['Stack 4',[[0,0,2160,652],[0,652,2160,502],[0,1154,2160,1098],[0,2252,2160,448]]],['Single Margin',[[54,54,2052,2592]]],['Duo Center',[[380,998,700,700],[1080,998,700,700]]],['Trio Right',[[860,526,1300,700],[860,1262,1300,700],[860,1998,1300,700]]],['Quad Strip',[[160,462,460,574],[620,462,460,574],[1080,462,460,574],[1540,462,460,574]]],['Grid 3x3',[0,1,2].flatMap(r=>[0,1,2].map(c=>[[40,738,1436][c],[48,924,1800][r],680,854]))],['Duo Offset',[[236,440,1300,700],[614,1496,1300,700]]],['Cross Stack',[[612,486,936,506],[418,992,1324,716],[612,1708,936,506]]],['Quad Bleed',[[0,0,1080,1350],[1080,0,1080,1350],[0,1350,1080,1350],[1080,1350,1080,1350]]],['Diagonal Duo',[[0,0,1080,1350],[1080,1350,1080,1350]]],['Quad Gap',[[44,54,1022,1280],[1092,54,1022,1280],[44,1366,1022,1280],[1092,1366,1022,1280]]],['Split Half',[[0,0,2160,1350],[0,1350,2160,1350]]],['Trio Column',[[850,474,460,576],[850,1062,460,576],[850,1650,460,576]]]];
  const L=D.map(([n,a])=>newT(n,a.map(r=>mkF(...r)),'#ffffff','Layout')),it=[];let k=0;for(let r=0;r<4;r++)for(let c=0;c<4;c++)(r+c)%2?it.push(mkT(c*540,r*675+305,540,64,String(++k),{al:'center',size:40,fit:0,wt:400})):it.push(mkF(c*540,r*675,540,675));L.splice(2,0,newT('Checker 8',it,'#ffffff','Layout'));[['Duo Vertical',[[54,54,1020,2592],[1086,54,1020,2592]]],['Trio Row',[[54,600,672,1500],[744,600,672,1500],[1434,600,672,1500]]],['Hero + 2',[[54,54,2052,1500],[54,1572,1020,1074],[1086,1572,1020,1074]]],['Hero + 3',[[54,54,2052,1400],[54,1472,672,1174],[744,1472,672,1174],[1434,1472,672,1174]]],['Grid 2x3',[0,1,2].flatMap(r=>[0,1].map(c=>[54+c*1032,[54,924,1794][r],1020,852]))],['Mosaic 5',[[54,54,1020,1200],[1086,54,1020,590],[1086,662,1020,592],[54,1272,672,1374],[744,1272,1362,1374]]],['Hero Left + 2',[[54,54,1230,2592],[1302,54,804,1287],[1302,1359,804,1287]]],['Triple Wide',[[54,54,2052,852],[54,924,2052,852],[54,1794,2052,852]]],['Single Center',[[300,400,1560,1900]]],['Duo Stack Margin',[[54,54,2052,1284],[54,1356,2052,1290]]]].forEach(([n,a])=>L.push(newT(n,a.map(r=>mkF(...r)),'#ffffff','Layout')));return L}
-(async()=>{for(const r of await dbAll())if(/^[PLQM]\d+$/.test(r.id))await dbDel(r.id);const ex=new Set((await dbAll()).map(r=>r.id)),P=presets(),L=LAYOUTS();for(const [i,t] of[...P,...L].entries()){t.id=(i<P.length?'R':'S')+i;if(ex.has(t.id))continue;T=t;assets={};await dbPut(rec())}T=null;assets={...PA};lib.seeded=1;lib()})();
+(async()=>{for(const r of await dbAll(1))if(/^[PLQM]\d+$/.test(r.id))await dbDel(r.id);const ex=new Set((await dbAll(1)).map(r=>r.id)),P=presets(),L=LAYOUTS();for(const [i,t] of[...P,...L].entries()){t.id=(i<P.length?'R':'S')+i;if(ex.has(t.id))continue;T=t;assets={};await dbPut(rec())}T=null;assets={...PA};lib.seeded=1;lib()})();
 /* ===== revisi 3 ===== */
 function wmk(ctx){const a=(CN||'Client')+'’s Journey',b=' with Eyes.on.Grads';ctx.save();ctx.textBaseline='alphabetic';ctx.textAlign='left';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#0005';ctx.fillStyle='#fff';ctx.font='700 32px Onest';const w1=ctx.measureText(a).width;ctx.font='400 32px Onest';const w2=ctx.measureText(b).width,x=(W-w1-w2)/2,y=H-56;ctx.font='700 32px Onest';ctx.strokeText(a,x,y);ctx.fillText(a,x,y);ctx.font='400 32px Onest';ctx.strokeText(b,x+w1,y);ctx.fillText(b,x+w1,y);ctx.restore()}
 Q('#cn').oninput=()=>{CN=Q('#cn').value;if(T)draw()};
@@ -617,7 +617,7 @@ function genV(n,v,name,cat){const m=v.m,tm=v.t,sent=tm&&tm[0]=='s',tp=tm&&tm[1]=
  const t=newT(name,items,v.bg||'#022727',cat);if(v.tex){t.bg.tex=v.tex}return t}
 function gen(n,k){const v={...VR[k],tx:k,bg:k%2?'#022727':'#ffffff'};return genV(n,v,NM[k]+' '+n+'.'+(k+1),n+' Foto')}
 function genT(n,j){const v={...TV[j],bg:'#022727',tex:'grain',tc:'#efe6d6',tx:j+4};return genV(n,v,'Paper '+n+'.'+(j+1),'Paper')}
-(async()=>{const all=await dbAll();for(const r of all)if(/^[GHTNU]\d+_\d+$/.test(r.id))await dbDel(r.id);const ex=new Set(all.map(r=>r.id));
+(async()=>{const all=await dbAll(1);for(const r of all)if(/^[GHTNU]\d+_\d+$/.test(r.id))await dbDel(r.id);const ex=new Set(all.map(r=>r.id));
  const mk=async(id,t)=>{if(ex.has(id))return;const o=T,oa=assets;t.id=id;T=t;assets={};const r=rec();T=o;assets=oa;await dbPut(r)};
  for(let n=1;n<=10;n++){for(let k=0;k<10;k++)await mk('V'+n+'_'+k,gen(n,k));for(let q=0;q<3;q++)await mk('W'+n+'_'+q,genT(n,q))}{const b=newT('Blank Page',[],'#ffffff','Layout');b.blank=1;await mk('Z0',b)}for(let k=0;k<10;k++){await mk('Y1_'+k,genX(1,k));await mk('Y2_'+k,genX(2,k))}lib()})();
 /* --- pilih otomatis: template berbeda semua, min. 2 single foto --- */
@@ -1039,12 +1039,12 @@ Q('#edsv').onclick=async()=>{if(!ED.f)return;const b=Q('#edsv'),s=ED.s,fmt=Q('#e
  try{await Promise.all(s.layers.filter(L=>L.t=='txt').map(L=>document.fonts.load((L.it?'italic ':'')+L.wt+' 40px "'+L.font+'"')));const c=edRender(s,ED.im,3000),nm=((CN||'foto').replace(/[^\w\- ]/g,'')||'foto')+'_edit';dl(await cvBlob(c,fmt),nm+'.'+fmt.toLowerCase());toast('Hasil edit disimpan')}catch(x){toast('Gagal menyimpan: '+x.message)}finally{b.disabled=false;b.textContent='\u2B07 Simpan'}};
 </script><script>
 /**
- * Penerima foto dari Eyes on Grads Photo Selector (tombol "Edit Kolase Feed").
+ * Penerima foto dari Stripictures Photo Selector (tombol "Edit Kolase Feed").
  * Tempel di app https://layoutfeedbystrip.vercel.app/ (belum diuji di app tersebut).
  * Mengisi input upload foto yang sudah ada dengan foto terpilih (tanpa batas).
  */
 (function () {
-  var ORIGIN = 'https://eyesongrads-admin.example';   // GANTI: alamat hosting Eyes on Grads Management System Anda
+  var ORIGIN = 'https://stripictures-admin.example';   // GANTI: alamat hosting Stripictures Management System Anda
   var done = false;
 
   function findFileInput() { return document.getElementById('phf'); }   // input "Unggah foto" di halaman Mulai
@@ -1326,7 +1326,7 @@ async function projRender(){const g=Qs('#pjg'),L=(await ptx('readonly',p=>{const
    E('div',{},b('Buka',()=>openP(r.id)),b('Export',()=>exportP(r.id)),b('Hapus',async()=>{if(!confirm('Hapus project ini dari browser?'))return;await ptx('readwrite',(p,a)=>{p.delete(r.id);a.delete(rng(r.id))});
     try{if(localStorage.getItem('sp_last')==r.id)localStorage.removeItem('sp_last')}catch(e){}if(r.id==PID){newP();view('proj')}projRender();updCount()}))))})}
 async function exportP(id){const r=await ptx('readonly',(p,a)=>{const q=p.get(id),b=a.getAll(rng(id));return()=>({p:q.result,a:b.result})});if(!r||!r.p)return toast('Gagal mengekspor project');const A={};for(const x of r.a)A[x.k.slice(id.length+1)]=typeof x.v=='string'?x.v:await b2d(x.v);
- dl(new Blob([JSON.stringify({v:1,type:'stripictures-project',rec:r.p,assets:A})],{type:'application/json'}),(r.p.name||'project').replace(/[^\w\- ]/g,'')+'.eyesongrads-project.json')}
+ dl(new Blob([JSON.stringify({v:1,type:'stripictures-project',rec:r.p,assets:A})],{type:'application/json'}),(r.p.name||'project').replace(/[^\w\- ]/g,'')+'.stripictures-project.json')}
 Qs('#pjn').onclick=async()=>{await flush();newP();toast('Project baru dimulai')};Qs('#pji').onclick=()=>Qs('#pjf').click();
 Qs('#pjf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j.type!='stripictures-project'||!j.rec||!j.rec.st)throw 0;const id=uid(),rec={...j.rec,id,updated:Date.now()},A=j.assets||{};
  const ok=await ptx('readwrite',(p,a)=>{p.put(rec);Object.keys(A).forEach(k=>a.put({k:id+'|'+k,v:typeof A[k]=='string'&&A[k].startsWith('data:')?d2b(A[k]):A[k]}))});if(!ok)throw 1;toast('Project diimpor');projRender();updCount()}catch(x){toast('File project tidak valid')}};
@@ -1353,21 +1353,28 @@ async function pushRec(r){const A=r.assets||{},ids=Object.keys(A),t=r.t;
 async function addPng(m,g){const b=await(await fetch(g.png)).blob(),f=await fromPng(new File([b],g.name.replace(/\.png$/i,'')+'.png',{type:'image/png'}),g.cat);
  const oT=T,oA=assets,oI=imgs;let rc;try{f.t.id=m.id;T=f.t;assets={[f.id]:f.url};imgs={[f.id]:f.im};rc=rec()}finally{T=oT;assets=oA;imgs=oI}
  rc.upd=Date.now();await dbPut(rc);if(cfg().k)await pushRec(rc)}
+const pendSt=(()=>{try{return JSON.parse(ls.g('sp_pst')||'{}')}catch(e){return{}}})(),svSt=()=>ls.s('sp_pst',JSON.stringify(pendSt));
+async function flushSt(){if(!cfg().u||!cfg().k)return;for(const id of Object.keys(pendSt)){await call({action:'status',id,status:pendSt[id]});delete pendSt[id];svSt()}}
+window.toggleClientTpl=async r=>{const on=!cHid.has(r.id);on?cHid.add(r.id):cHid.delete(r.id);jset('sp_chid',cHid);
+ if(!cfg().u)return toast(on?'Disembunyikan dari Client (di perangkat ini)':'Ditampilkan lagi di Client (di perangkat ini)');
+ pendSt[r.id]=on?'SEMBUNYI':'AKTIF';svSt();
+ try{if(!cfg().k)throw new Error('token belum diisi di Settings');await flushSt();toast(on?'Disembunyikan dari Client, Sheet diperbarui':'Ditampilkan lagi di Client, Sheet diperbarui')}catch(e){fail(e)}};
 async function flushDel(){if(!cfg().u||!cfg().k)return;for(const id of[...pendDel]){await call({action:'status',id,status:'HAPUS'});pendDel.delete(id);jset('sp_pend',pendDel)}}
 window.removeTpl=async r=>{hidden.add(r.id);jset('sp_hidden',hidden);
  if(!cfg().u)return toast('Template dihapus di perangkat ini');pendDel.add(r.id);jset('sp_pend',pendDel);
  try{if(!cfg().k)throw new Error('token belum diisi di Settings');await flushDel();toast('Template dihapus, Sheet diperbarui')}catch(e){fail(e)}};
 let busy=null;
 function pull(silent){return busy||(busy=doPull(silent).finally(()=>busy=null))}
-async function doPull(silent){await flushDel();const j=await call({action:'list'}),loc=new Map((await dbx('readonly',s=>s.getAll())||Object.values(mem)).map(r=>[r.id,r]));let n=0,ch=0,bad=0;
+async function doPull(silent){await flushDel();await flushSt();const j=await call({action:'list'}),loc=new Map((await dbx('readonly',s=>s.getAll())||Object.values(mem)).map(r=>[r.id,r]));let n=0,ch=0,bad=0;
  for(const m of j.items){if(pendDel.has(m.id))continue;
+  if(!(m.id in pendSt)){if(m.status=='SEMBUNYI'){if(!cHid.has(m.id)){cHid.add(m.id);ch++}}else if(cHid.delete(m.id))ch++}
   if(m.status=='HAPUS'){if(!hidden.has(m.id)){hidden.add(m.id);ch++}continue}
   if(hidden.delete(m.id))ch++;
   const l=loc.get(m.id);if(l&&(m.png||(l.upd||0)>=m.updated))continue;
   try{const g=await call({action:'get',id:m.id});
    if(g.png)await addPng(m,g);else await dbPut({id:m.id,name:g.name,cat:g.cat,fav:g.fav,upd:m.updated,t:g.t,assets:g.assets,thumb:g.thumb});n++}catch(e){bad++}}
- jset('sp_hidden',hidden);if(bad)toast(bad+' template gagal dimuat dari Sheet');else if(!silent)toast('Sudah sinkron dengan Sheet');if(n||ch)lib();return j.items}
-async function syncAll(){if(!cfg().k)throw new Error('Isi token dulu di Settings');const items=await pull(true),have=new Set(items.map(i=>i.id)),miss=(await dbAll()).filter(r=>!have.has(r.id));let n=0;
+ jset('sp_hidden',hidden);jset('sp_chid',cHid);if(bad)toast(bad+' template gagal dimuat dari Sheet');else if(!silent)toast('Sudah sinkron dengan Sheet');if(n||ch)lib();return j.items}
+async function syncAll(){if(!cfg().k)throw new Error('Isi token dulu di Settings');const items=await pull(true),have=new Set(items.map(i=>i.id)),miss=(await dbAll(1)).filter(r=>!have.has(r.id));let n=0;
  for(const r of miss){toast('Mencatat '+(++n)+'/'+miss.length+'…');await pushRec(r)}toast(n?n+' template tercatat di Sheet':'Sheet sudah lengkap')}
 const fail=e=>toast('Sheet gagal: '+e.message);
 /* ---------- PNG -> template ---------- */
@@ -1406,6 +1413,7 @@ if(c0.u)setTimeout(async()=>{try{lib.seeded=1;await pull(true)}catch(e){fail(e)}
 <style>
 body.cl nav a[data-v=pedit],body.cl #up,body.cl #algb,body.cl #fltb,body.cl #aimg,body.cl #rst,body.cl #dfr,body.cl #mvl,body.cl #mvr,body.cl #fcu,body.cl #zo,body.cl #zf,body.cl #zi,body.cl #edp,body.cl .dkt button[data-t=edit],body.cl .dkt button[data-t=size]{display:none!important}
 </style>
+<style>.card.chd{opacity:.55}.card.chd img{filter:grayscale(.6)}</style>
 <script>
 /* ===== revisi 20: mode Client dibatasi: teks, warna background, posisi foto, undo/redo ===== */
 (()=>{
@@ -1502,8 +1510,7 @@ mq.addEventListener('change',sync);sync();
 body.feed #cwm.on{display:flex}
 #cwm label{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600}
 #cwm select{width:auto}#cwm #wms{width:auto;flex:1 1 100%}
-/* revisi 32: watermark tetap tersedia di HP mode Client (tab Tambah) */
-#wmx #wma{grid-column:1/-1;width:100%;min-height:36px}
+@media(max-width:700px){body.cl #wmc,body.cl #wms,body.cl #wmr,body.cl #wma,body.cl #wmx,body.cl label:has(#wmk){display:none!important}}
 </style>
 <script>
 /* ===== revisi 25: watermark logo PNG (putih/hitam) + kontrol di panel kanan (mode Client, desktop) ===== */
@@ -1599,101 +1606,4 @@ svg.ico,.mi,nav a svg,header svg,.gx svg{stroke-width:1.5!important;fill:none;st
 </style>
 <script>/* glyph teks -> ikon garis */(()=>{const G={"\u25c9": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "\u25cb": "<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>", "\u2191": "<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>", "\u2193": "<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>", "\u00d7": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>", "\u2715": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>", "\u2039": "<path d=\"m15 18-6-6 6-6\"/>", "\u203a": "<path d=\"m9 18 6-6-6-6\"/>", "\u2316": "<line x1=\"2\" x2=\"5\" y1=\"12\" y2=\"12\"/><line x1=\"19\" x2=\"22\" y1=\"12\" y2=\"12\"/><line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"5\"/><line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\"/><circle cx=\"12\" cy=\"12\" r=\"7\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>"};const run=()=>document.querySelectorAll("button").forEach(b=>{if(b.childElementCount)return;const t=b.textContent.trim(),p=G[t];if(!p)return;if(!b.getAttribute("aria-label"))b.setAttribute("aria-label",b.title||t);b.innerHTML='<svg class="mi gl" viewBox="0 0 24 24">'+p+"</svg>"});new MutationObserver(run).observe(document.body,{childList:true,subtree:true,characterData:true});run()})();</script>
 <style>.mi.gl{width:14px;height:14px;vertical-align:middle;margin:0!important}.ar .mi.gl{width:18px;height:18px}</style>
-<style>
-#nmd{width:min(420px,92vw);padding:28px}#nmd::backdrop{background:#0009}
-#nmd h3{margin:0 0 6px}#nmd p{margin:0 0 16px;color:var(--mut)}
-#nmd input{width:100%;box-sizing:border-box;margin-bottom:12px}
-#nmd button{width:100%;margin:0 0 8px;min-height:44px}
-#nmd button:disabled{opacity:.45;cursor:default}
-</style>
-<script>
-/* ===== revisi 31: pop up nama client (nama project) saat halaman dibuka ===== */
-(()=>{
-const d=E('dialog',{id:'nmd'});
-d.innerHTML='<h3>Nama client</h3><p>Dipakai sebagai nama project.</p><input id="nmi" placeholder="Contoh: Nadia" autocomplete="off" aria-label="Nama client"><button id="nmok" class="pri" disabled>Mulai project</button><button id="nmold">Buka project tersimpan</button>';
-document.body.append(d);
-const i=d.querySelector('#nmi'),ok=d.querySelector('#nmok');
-const ask=()=>{i.value='';ok.disabled=true;if(!d.open)d.showModal();i.focus()};
-const go=()=>{const n=i.value.trim();if(!n)return;const c=Q('#cn');c.value=n;c.dispatchEvent(new Event('input'));d.close()};
-i.oninput=()=>ok.disabled=!i.value.trim();
-i.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();go()}};
-ok.onclick=go;
-d.querySelector('#nmold').onclick=()=>{d.close();view('proj')};
-d.addEventListener('cancel',e=>e.preventDefault());
-const nb=Q('#pjn'),old=nb.onclick;nb.onclick=async()=>{await old();ask()};
-ask();
-})();
-</script>
-<style>
-/* revisi 33: tombol tab Tambah sama besar, di tengah, dan responsif saat disentuh */
-#dock [data-p="add"] .dkg{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:12px}
-#dock [data-p="add"] .dkg>button,#dock [data-p="add"] .dkg>label{box-sizing:border-box;flex:0 0 104px;width:104px!important;height:76px!important;min-height:76px!important;margin:0!important;padding:8px!important;display:flex;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;position:relative;border:1.5px solid var(--ln)!important;border-radius:20px!important;background:#f5f5f5!important;color:var(--ink)!important;font-size:12px!important;font-weight:600;line-height:1!important;text-align:center;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s,background-color .18s,color .18s,border-color .18s}
-#dock [data-p="add"] .dkg>[hidden]{display:none!important}
-#dock [data-p="add"] .dkg svg{width:22px!important;height:22px!important;margin:0!important;flex:none}
-#dock [data-p="add"] .dkg>:active{transform:scale(.94)}
-#dock [data-p="add"] .dkg>:focus-visible,#dock [data-p="add"] .dkg>label:has(input:focus-visible){outline:2px solid var(--gr);outline-offset:2px}
-#dock [data-p="add"] .dkg>label:has(input:checked){background:var(--gr)!important;border-color:var(--gr)!important;color:#fff!important}
-#dock [data-p="add"] .dkg>label:has(input:checked)::after{content:"\2713";position:absolute;top:6px;right:8px;font-size:12px}
-@media(prefers-reduced-motion:reduce){#dock [data-p="add"] .dkg>*{transition:none}}
-</style>
-<style>
-/* revisi 36: desktop, Galeri Slide (atas) dan Foto Anda (bawah) dalam satu kolom, bisa disembunyikan */
-.shd,.ptg{display:none}
-@media(min-width:701px){
-body.feed #editor #gal{width:240px;overflow:hidden;transition:width .25s}
-#gal .gtl,#gal .phd{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 8px;flex:none}
-#gal .gtl small{display:none}#gal .shd b{font-size:13px}
-#gal .phd{border-top:1px solid var(--ln);padding-top:10px;margin-top:8px}
-#gal .ptg{display:inline-block;flex:none;height:28px;min-height:28px!important;padding:0 10px;font-size:11px;border-radius:999px}
-body.feed #gal #gg{flex:1 1 0;min-height:0}
-body.feed #editor #gal #tray{flex:1 1 0;min-height:0;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:6px;overflow:auto!important;margin:0!important;padding:4px!important;border:0!important;background:none!important;-webkit-mask-image:none}
-#editor #gal #tray>b{display:none}
-#editor #gal #tray>button{grid-column:1/-1;width:100%!important;height:34px!important;min-height:34px!important;margin:0!important;padding:0 10px!important}
-#editor #gal #tray>.trh,#editor #gal #tray>small{grid-column:1/-1}
-#editor #gal #tray .ph{width:100%!important;height:auto!important;aspect-ratio:1}
-#editor #gal #tray .ph img{width:100%!important;height:100%!important;object-fit:cover;border-radius:10px}
-body.feed #editor #gal.xg #gg,body.feed #editor #gal.xp #tray{display:none!important}
-#gal.xg .phd{margin-top:0}
-#gal.xp .phd{margin-top:auto}
-body.feed #editor #gal.xg.xp{width:64px;padding:12px 6px}
-#gal.xg.xp .gtl,#gal.xg.xp .phd{flex-direction:column;border:0;padding:0 0 14px;margin:0;text-align:center}
-#gal.xg.xp .shd b{font-size:11px;line-height:1.25}
-#gal.xg.xp .ptg{width:100%;padding:0;font-size:10px}
-}
-</style>
-<script>
-(()=>{
-const gal=Q('#gal'),tr=Q('#tray'),mq=matchMedia('(min-width:701px)'),g1=gal.querySelector('.gtl');
-g1.classList.add('shd');
-const g2=E('div',{className:'shd phd'},E('b',{textContent:'Foto Anda'}));gal.append(g2);
-const tog=(head,cls,name)=>{const b=E('button',{type:'button',className:'ptg'});head.append(b);
- const set=off=>{gal.classList.toggle(cls,off);b.textContent=off?'Buka':'Tutup';b.title=(off?'Tampilkan ':'Sembunyikan ')+name;b.setAttribute('aria-expanded',!off)};
- let v=false;try{v=localStorage.getItem('eg_'+cls)=='1'}catch(e){}set(v);
- b.onclick=()=>{const off=!gal.classList.contains(cls);set(off);try{localStorage.setItem('eg_'+cls,off?'1':'0')}catch(e){}setTimeout(()=>{fit();draw()},280)}};
-tog(g1,'xg','Galeri Slide');tog(g2,'xp','Foto Anda');
-const sync=()=>{if(mq.matches&&document.body.classList.contains('feed')){if(tr.parentNode!==gal)gal.append(tr)}
- else if(tr.parentNode===gal){Q('#editor').insertBefore(tr,Q('#wrk').nextSibling)}};
-const _sm36=setMode;setMode=m=>{_sm36(m);sync()};
-new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
-mq.addEventListener('change',()=>setTimeout(()=>{sync();setTimeout(()=>{fit();draw()},300)},0));sync();
-})();
-</script>
-<script>
-/* revisi 37: ganti tulisan Stripictures di template / project lama menjadi Eyes on Grads */
-(()=>{
-const RX=new RegExp('stripictures'.split('').join('\\s*'),'gi');
-const swap=m=>{const up=m===m.toUpperCase();if(/\s/.test(m))return up?'E Y E S   O N   G R A D S':'E y e s   o n   G r a d s';return up?'EYES ON GRADS':'Eyes on Grads'};
-const fix=t=>{let n=0;((t&&t.items)||[]).forEach(i=>{if(i.type=='text'&&i.text){const v=i.text.replace(RX,swap);if(v!==i.text){i.text=v;n++}}});return n};
-/* berlaku di kanvas, thumbnail, dan export */
-const _r37=render;render=function(ctx,sc,ui){fix(T);_r37(ctx,sc,ui)};
-/* perbarui template yang sudah tersimpan beserta gambar pratinjaunya */
-setTimeout(async()=>{try{let ch=0;for(const r of await dbAll()){if(!fix(r.t))continue;ch++;
-  try{const im=new Image();im.src=r.thumb;await im.decode();const keep=assets;assets={...assets,...r.assets};
-   (r.t.items||[]).forEach(f=>gi(f.img));gi(r.t.bg&&r.t.bg.img);await Promise.all(Object.values(imgs).map(i=>i.decode().catch(()=>0)));await document.fonts.ready;
-   const o=T,c=E('canvas',{width:im.naturalWidth,height:im.naturalHeight});T=r.t;try{render(c.getContext('2d'),im.naturalWidth/W,false)}finally{T=o;assets=keep}
-   r.thumb=c.toDataURL('image/jpeg',.8)}catch(e){}
-  await dbPut(r)}
- if(ch)lib()}catch(e){}},1500);
-})();
-</script>
 </body></html>
